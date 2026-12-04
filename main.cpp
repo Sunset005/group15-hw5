@@ -2,7 +2,7 @@
 # include <stdlib.h> 
 # include <assert.h> 
 # include <ctime> 
-using namespace std;  
+using namespace std; 
 //prototypes 
 bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive); 
 /* Input: A_alive indicates whether Aaron is alive */
@@ -29,7 +29,22 @@ int main()  {
 
 /* Implementation of at_least_two_alive() */ 
 bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive) {        
-    /* add the implementation below */  
+    /* add the implementation below */
+        if (A_alive && B_alive) {
+        return true;
+    }
+    if (A_alive && C_alive) {
+        return true;
+    }
+    if (B_alive && C_alive) {
+        return true;
+    }
+    if (A_alive && B_alive && C_alive) {
+        return true;
+    }
+    else {
+        return false;
+    }  
 }
 
 /* Implementation of the test driver for at_least_two_alive() */ 
