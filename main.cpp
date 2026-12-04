@@ -26,7 +26,41 @@ int main()  {
     /*    
      * This is the main function    
      * ...   */  
-    
+
+    //create the place to store the number of wins for each duelist
+    int Aaron_wins1 = 0;
+    int Aaron_wins2 = 0;
+    int Bob_wins = 0;
+    int Charlie_wins = 0;
+
+    //run the simulation 10,000 times for strategy 1
+    for (int i = 0; i < 10000; i++) {
+        simulate_duel(1);
+        if (at_least_two_alive(true, false, false)) {
+            Aaron_wins1++;
+        }
+        else if (at_least_two_alive(false, true, false)) {
+            Bob_wins++;
+        }
+        else if (at_least_two_alive(false, false, true)) {
+            Charlie_wins++;
+        }
+    }
+
+    //run the simulation 10,000 times for strategy 2
+    for (int i = 0; i < 10000; i++) {
+        simulate_duel(2);
+        if (at_least_two_alive(true, false, false)) {
+            Aaron_wins2++;
+        }
+        else if (at_least_two_alive(false, true, false)) {
+            Bob_wins++;
+        }
+        else if (at_least_two_alive(false, false, true)) {
+            Charlie_wins++;
+        }
+    }
+
 } 
 
 /* Implementation of at_least_two_alive() */ 
