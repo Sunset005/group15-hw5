@@ -104,6 +104,34 @@ void Charlie_shoots(bool& a_alive, bool& b_alive) {
     }
 }
 
+int simulate_duel(int strategy) {
+    bool a_alive = true;
+    bool b_alive = true;
+    bool c_alive = true;
+//we use at_least_two_alive to avoid logic error of dead person shooting
+    while (at_least_two_alive(a_alive, b_alive, c_alive)) {
+        if (a_alive) {
+            //select strategy 1 or 2 for Aaron
+            if (strategy == 1) {
+                Aaron_shoots1(b_alive, c_alive);
+            }
+            else { 
+                Aaron_shoots2(b_alive, c_alive);
+            }
+        }
+        if (b_alive) {
+            Bob_shoots(a_alive, c_alive);
+        }
+        if (c_alive) {
+            Charlie_shoots(a_alive, b_alive);
+        }
+    }
+    return at_least_two_alive(a_alive, b_alive, c_alive);
+}
+
+
+
+
 /* Implementation of the test driver for at_least_two_alive() */ 
 void test_at_least_two_alive(void) {  
     cout << "Unit Testing 1: Function – at_least_two_alive()\n";    
