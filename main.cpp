@@ -27,6 +27,8 @@ bool at_least_two_alive(bool a_alive, bool b_alive, bool c_alive);
 void Aaron_shoots1(bool& b_alive, bool& c_alive);
 void Bob_shoots(bool& a_alive, bool& c_alive);
 void Charlie_shoots(bool& a_alive, bool& b_alive);
+void Aaron_shoots2(bool& b_alive, bool& c_alive);
+int simulate_duel(int strategy);
 void test_at_least_two_alive(void); 
 /* This is a test driver for at_least_two_alive() */  
 /*   
@@ -196,7 +198,20 @@ void test_at_least_two_alive(void) {
     cout << "Case 2: Aaron dead, Bob alive, Charlie alive\n";  
     assert(true == at_least_two_alive(false, true, true));     
     cout << "Case passed ...\n";   
-    /* add test cases 4-6 below */   
+    /* add test cases 4-6 below */  
+    cout << "Case 3: Aaron alive, Bob dead, Charlie alive\n";
+    assert(true == at_least_two_alive(true, false, true));
+    cout << "Case passed ...\n";
+    cout << "Case 4: Aaron alive, Bob alive, Charlie dead\n";
+    assert(true == at_least_two_alive(true, true, false));
+    cout << "Case passed ...\n";
+    cout << "Case 5: Aaron dead, Bob dead, Charlie alive\n";
+    assert(false == at_least_two_alive(false, false, true));
+    cout << "Case passed ...\n";
+    cout << "Case 6: Aaron dead, Bob alive, Charlie dead\n";
+    assert(false == at_least_two_alive(false, true, false));
+    cout << "Case passed ...\n";
+
 }
 
 void test_Aaron_shoots1(void) {
@@ -250,6 +265,7 @@ void test_Charlie_shoots(void) {
 void test_Aaron_shoots2(void) {
     cout << "Unit Testing 5: Function Aaron_shoots2(Bob_alive, Charlie_alive)\n";
     cout << "Case 1: Bob alive, Charlie alive\n";
+    cout << "    Aaron intentionally misses his first shot\n";
     assert(true == Aaron_shoots2(true, true));
     cout << "Case passed ...\n";
     cout << "Case 2: Bob dead, Charlie alive\n";
