@@ -46,13 +46,13 @@ int main()  {
     //run the simulation 10,000 times for strategy 1
     for (int i = 0; i < NUM_DUELS; i++) {
         simulate_duel(1);
-        if (at_least_two_alive(true, false, false)) {
+        if (winner == 1) {
             Aaron_wins1++;
         }
-        else if (at_least_two_alive(false, true, false)) {
+        else if (winner == 2) {
             Bob_wins++;
         }
-        else if (at_least_two_alive(false, false, true)) {
+        else if (winner == 3) {
             Charlie_wins++;
         }
     }
@@ -61,13 +61,13 @@ int main()  {
     //put off the implementation of strategy 2 for Aaron until bob and charlie results are recorded and printed
     for (int i = 0; i < NUM_DUELS; i++) {
         simulate_duel(2);
-        if (at_least_two_alive(true, false, false)) {
+        if (winner == 1) {
             Aaron_wins2++;
         }
-        else if (at_least_two_alive(false, true, false)) {
+        else if (winner == 2) {
             Bob_wins++;
         }
-        else if (at_least_two_alive(false, false, true)) {
+        else if (winner == 3) {
             Charlie_wins++;
         }
     }
